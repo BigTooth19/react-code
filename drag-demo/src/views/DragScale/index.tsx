@@ -1,5 +1,7 @@
 import dayjs from 'dayjs';
 import {useCallback, useEffect, useState} from 'react';
+import {DndProvider} from 'react-dnd';
+import {HTML5Backend} from 'react-dnd-html5-backend';
 import {useImmer} from 'use-immer';
 import {FlightItem, FlightObj, MoveParamItem} from '../../types/DragScale';
 import DragItem from './DragItem';
@@ -82,25 +84,71 @@ function index() {
   );
   return (
     <>
-      <div className={styles.wrap}>
-        <div
-          className={styles.up_section}
-          style={{width: timeOpts.width + 'px'}}
-        >
-          {placeNum.up.map((key: number, index: number) => (
-            <DropItem
-              key={`up_row_${key}`}
-              rowKey={key}
-              rowIndex={index}
-              moveCard={moveCard}
-            >
-              <div className="row-inner">
-                {upDatas[key].map((cItem: FlightItem, cIndex: number) => {
+      <DndProvider backend={HTML5Backend}>
+        <div className={styles.wrap}>
+          <div
+            className={styles.up_section}
+            style={{width: timeOpts.width + 'px'}}
+          >
+            {placeNum.up.map((key: number, index: number) => (
+              <DropItem
+                key={`up_row_${key}`}
+                rowKey={key}
+                rowIndex={index}
+                moveCard={moveCard}
+              >
+                <div className="row-inner">
+                  {upDatas[key].map((cItem: FlightItem, cIndex: number) => {
+                    return (
+                      <DragItem
+                        key={`up_${key}_${cItem.id}`}
+                        data={cItem}
+                        dataType="up"
+                        rowKey={key}
+                        rowIndex={index}
+                        index={cIndex}
+                        size={timeOpts.size}
+                      ></DragItem>
+                    );
+                  })}
+                </div>
+              </DropItem>
+            ))}
+          </div>
+          <div className={styles.scale_section} onWheel={wheelFn}>
+            {Object.keys(scales).map(key => {
+              let lineArr = [];
+              for (let i = 0; i < timeOpts.split; i++) {
+                lineArr.push(
+                  <span className="line" key={`${key}_line_${i}`}></span>
+                );
+              }
+              return (
+                <div
+                  key={`scale-item_${key}`}
+                  className="scale-item"
+                  style={{width: timeOpts.size + 'px'}}
+                >
+                  <span className="text">
+                    {scales[key as unknown as number]}
+                  </span>
+                  {lineArr}
+                </div>
+              );
+            })}
+          </div>
+          <div
+            className={styles.down_section}
+            style={{width: timeOpts.width + 'px'}}
+          >
+            {placeNum.down.map((key: number, index: number) => (
+              <div className={styles.flight_row} key={`down_row_${key}`}>
+                {downDatas[key].map((cItem: FlightItem, cIndex: number) => {
                   return (
                     <DragItem
-                      key={`up_${key}_${cItem.id}`}
+                      key={`down_${key}_${cItem.id}`}
                       data={cItem}
-                      dataType="up"
+                      dataType="down"
                       rowKey={key}
                       rowIndex={index}
                       index={cIndex}
@@ -109,52 +157,10 @@ function index() {
                   );
                 })}
               </div>
-            </DropItem>
-          ))}
+            ))}
+          </div>
         </div>
-        <div className={styles.scale_section} onWheel={wheelFn}>
-          {Object.keys(scales).map(key => {
-            let lineArr = [];
-            for (let i = 0; i < timeOpts.split; i++) {
-              lineArr.push(
-                <span className="line" key={`${key}_line_${i}`}></span>
-              );
-            }
-            return (
-              <div
-                key={`scale-item_${key}`}
-                className="scale-item"
-                style={{width: timeOpts.size + 'px'}}
-              >
-                <span className="text">{scales[key as unknown as number]}</span>
-                {lineArr}
-              </div>
-            );
-          })}
-        </div>
-        <div
-          className={styles.down_section}
-          style={{width: timeOpts.width + 'px'}}
-        >
-          {placeNum.down.map((key: number, index: number) => (
-            <div className={styles.flight_row} key={`down_row_${key}`}>
-              {downDatas[key].map((cItem: FlightItem, cIndex: number) => {
-                return (
-                  <DragItem
-                    key={`down_${key}_${cItem.id}`}
-                    data={cItem}
-                    dataType="down"
-                    rowKey={key}
-                    rowIndex={index}
-                    index={cIndex}
-                    size={timeOpts.size}
-                  ></DragItem>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
+      </DndProvider>
     </>
   );
 }
