@@ -3,7 +3,6 @@ import type {ReactElement} from 'react';
 import {Droppable} from 'react-beautiful-dnd';
 import styles from './index.module.scss';
 
-const ItemType = 'card';
 interface PropItems {
   rowKey: number;
   rowIndex: number;

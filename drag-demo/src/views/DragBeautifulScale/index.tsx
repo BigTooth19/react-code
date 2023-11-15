@@ -1,10 +1,8 @@
 import dayjs from 'dayjs';
 import {useCallback, useEffect, useState} from 'react';
-import {DragDropContext, Draggable} from 'react-beautiful-dnd';
+import {DragDropContext, Draggable, Droppable} from 'react-beautiful-dnd';
 import {useImmer} from 'use-immer';
 import {FlightItem, FlightObj, MoveParamItem} from '../../types/DragScale';
-import DragItem from './DragItem';
-import DropItem from './DropItem';
 import styles from './index.module.scss';
 function index() {
   const [placeNum, setPlaceNum] = useState({
@@ -42,8 +40,8 @@ function index() {
         flights.push({
           id: num + j,
           text: 'f' + parseInt((Math.random() * 1000) as any) + j,
-          timeStart: parseInt((Math.random() * 10) as any),
-          range: Math.random() * 10,
+          timeStart: parseInt((Math.random() * 15) as any),
+          range: Math.random() * 5,
         });
       }
       downDatas[num] = flights;
@@ -124,31 +122,57 @@ function index() {
             style={{width: timeOpts.width + 'px'}}
           >
             {placeNum.up.map((key: number, index: number) => (
-              <DropItem
-                key={`up_row_${key}`}
-                rowKey={key}
-                rowIndex={index}
-                moveCard={moveCard}
-              >
-                <div className="row-inner">
-                  {upDatas[key].map((cItem: FlightItem, cIndex: number) => {
-                    return (
-                      <Draggable draggableId={`${cItem.id}`} index={cIndex}>
-                        {(provided, snapshot) => (
-                          <div
-                            ref={provided.innerRef}
-                            {...provided.draggableProps}
-                            {...provided.dragHandleProps}
-                            className={styles.flight_item}
-                          >
-                            {cItem.text}
-                          </div>
+              <Droppable droppableId={`${key}`} type="PERSON" key={`${key}`}>
+                {(provided, snapshot) => {
+                  return (
+                    <div
+                      ref={provided.innerRef}
+                      className={styles.flight_row}
+                      style={{
+                        backgroundColor: snapshot.isDraggingOver
+                          ? 'blue'
+                          : 'grey',
+                      }}
+                      {...provided?.droppableProps}
+                    >
+                      <div className="row-inner">
+                        {upDatas[key].map(
+                          (cItem: FlightItem, cIndex: number) => {
+                            return (
+                              <Draggable
+                                draggableId={`${cItem.id}`}
+                                index={cIndex}
+                                key={cItem.id}
+                              >
+                                {(provided, snapshot) => {
+                                  return (
+                                    <div
+                                      ref={provided?.innerRef}
+                                      {...provided?.draggableProps}
+                                      {...provided?.dragHandleProps}
+                                      className={styles.flight_item}
+                                      style={{
+                                        left:
+                                          cItem.timeStart * timeOpts.size +
+                                          'px',
+                                        width:
+                                          cItem.range * timeOpts.size + 'px',
+                                      }}
+                                    >
+                                      {cItem.text}
+                                    </div>
+                                  );
+                                }}
+                              </Draggable>
+                            );
+                          }
                         )}
-                      </Draggable>
-                    );
-                  })}
-                </div>
-              </DropItem>
+                      </div>
+                      {provided.placeholder}
+                    </div>
+                  );
+                }}
+              </Droppable>
             ))}
           </div>
           <div className={styles.scale_section} onWheel={wheelFn}>
@@ -177,7 +201,7 @@ function index() {
             className={styles.down_section}
             style={{width: timeOpts.width + 'px'}}
           >
-            {placeNum.down.map((key: number, index: number) => (
+            {/* {placeNum.down.map((key: number, index: number) => (
               <div className={styles.flight_row} key={`down_row_${key}`}>
                 {downDatas[key].map((cItem: FlightItem, cIndex: number) => {
                   return (
@@ -193,7 +217,7 @@ function index() {
                   );
                 })}
               </div>
-            ))}
+            ))} */}
           </div>
         </div>
       </DragDropContext>
