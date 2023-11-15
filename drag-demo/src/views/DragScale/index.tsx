@@ -8,31 +8,52 @@ import DragItem from './DragItem';
 import DropItem from './DropItem';
 import styles from './index.module.scss';
 function index() {
-  const placeNum = {
-    up: [1101, 1102, 1103],
-    down: [2101, 2102, 2103],
-  };
+  const [placeNum, setPlaceNum] = useState({
+    up: [],
+    down: [],
+  });
   /**
    * timeStart:开始的时间（1.1小时）
    * range:时间条占的范围;当前时段(秒)/1小时(秒)
    */
-  const [upDatas, setUpDatas] = useImmer<FlightObj>({
-    1101: [
-      {id: 11011, text: '1abab', timeStart: 3, range: 1.2},
-      {id: 11012, text: '1cdcd', timeStart: 10, range: 0.5},
-    ],
-    1102: [{id: 11022, text: '2abab', timeStart: 4, range: 0.7}],
-    1103: [{id: 11033, text: '3abab', timeStart: 7, range: 2.5}],
-  });
-  const [downDatas, setDownDatas] = useImmer<FlightObj>({
-    2101: [
-      {id: 21011, text: '1abab', disabled: true, timeStart: 20, range: 2.8},
-      {id: 21012, text: '1cdcd', disabled: true, timeStart: 7, range: 1},
-    ],
-    2102: [{id: 21022, text: '2abab', timeStart: 12, range: 1}],
-    2103: [{id: 21033, text: '3abab', timeStart: 15, range: 4}],
-  });
-
+  const [upDatas, setUpDatas] = useImmer<FlightObj>({});
+  const [downDatas, setDownDatas] = useImmer<FlightObj>({});
+  useEffect(() => {
+    let places: any = {up: [], down: []};
+    let upDatas: any = {};
+    let downDatas: any = {};
+    for (let i = 0; i < 2000; i++) {
+      let num = 101 + '' + i;
+      let flights = [];
+      for (let j = 0; j < 5; j++) {
+        flights.push({
+          id: num + '' + j,
+          text: 'f' + parseInt((Math.random() * 1000) as any) + j,
+          timeStart: parseInt((Math.random() * 15) as any),
+          range: Math.random() * 2,
+        });
+      }
+      upDatas[num] = flights;
+      places.up.push(num);
+    }
+    for (let i = 0; i < 5; i++) {
+      let num = 101 + '' + i;
+      let flights = [];
+      for (let j = 0; j < 5; j++) {
+        flights.push({
+          id: num + '' + j,
+          text: 'f' + parseInt((Math.random() * 1000) as any) + j,
+          timeStart: parseInt((Math.random() * 15) as any),
+          range: Math.random() * 5,
+        });
+      }
+      downDatas[num] = flights;
+      places.down.push(num);
+    }
+    setPlaceNum(places);
+    setUpDatas(upDatas);
+    setDownDatas(downDatas);
+  }, []);
   /** 时间对象 */
   const [timeOpts, setTimeOpts] = useState({
     start: dayjs().hour(0).minute(0).second(0).unix(), // 当天开始时间

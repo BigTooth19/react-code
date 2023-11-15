@@ -45,7 +45,7 @@ function DragItem({data, dataType, rowKey, rowIndex, index, size}: CardProps) {
     };
   });
 
-  const opacity = isDragging ? 0 : 1;
+  const opacity = isDragging ? 0.6 : 1;
   drag(ref);
 
   const style = {
@@ -58,7 +58,7 @@ function DragItem({data, dataType, rowKey, rowIndex, index, size}: CardProps) {
   const containerStyle = useMemo(
     () => ({
       ...style,
-      opacity: isDragging ? 0.4 : 1,
+      opacity: isDragging ? 0.5 : 1,
       cursor: data.disabled ? 'default' : 'move',
       backgroundColor: data.disabled ? '#ddd' : 'white',
       left: data.timeStart * size + 'px',
