@@ -18,9 +18,9 @@ export const timeConfig: {
   timeTotal: number;
 } = {
   start: dayjs().hour(0).minute(0).second(0).unix(),
-  end: dayjs().hour(23).minute(59).second(59).unix(),
-  slideStart: 10,
-  slideEnd: 80,
+  end: dayjs().add(3,'days').hour(23).minute(59).second(59).unix(),
+  slideStart: 0,
+  slideEnd: 20,
   size: 138,
   split: 6,
   total: 24,

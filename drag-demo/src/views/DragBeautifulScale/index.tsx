@@ -71,7 +71,7 @@ function index() {
     setScales(times);
   }, [timeOpts.start]);
   /** 鼠标滚动事件 */
-  const wheelFn = e => {
+  const wheelFn = (e: {deltaY: any}) => {
     let deltaY = e.deltaY;
     let {size} = timeOpts;
     if (deltaY > 0 && size > 45) {

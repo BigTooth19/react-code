@@ -45,11 +45,10 @@ function DragItem({data, dataType, rowKey, rowIndex, index, size}: CardProps) {
     };
   });
 
-  const opacity = isDragging ? 0 : 1;
   drag(ref);
 
   const style = {
-    border: '1px dashed gray',
+    border: '1px solid gray',
     padding: '0.5rem 1rem',
     marginBottom: '.5rem',
     backgroundColor: 'white',
@@ -58,9 +57,9 @@ function DragItem({data, dataType, rowKey, rowIndex, index, size}: CardProps) {
   const containerStyle = useMemo(
     () => ({
       ...style,
-      opacity: isDragging ? 0.4 : 1,
+      opacity: isDragging ? 0.5 : 1,
       cursor: data.disabled ? 'default' : 'move',
-      backgroundColor: data.disabled ? '#ddd' : 'white',
+      backgroundColor: data.disabled ? '#ddd' : '',
       left: data.timeStart * size + 'px',
       width: data.range * size + 'px',
     }),
@@ -70,7 +69,7 @@ function DragItem({data, dataType, rowKey, rowIndex, index, size}: CardProps) {
     <div
       ref={ref}
       className={styles.flight_item}
-      style={{...containerStyle, opacity}}
+      style={{...containerStyle}}
       data-handler-id={`${rowKey}_${data.id}`}
     >
       {data.text}

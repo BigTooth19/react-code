@@ -1,16 +1,19 @@
-import {Slider} from 'antd';
-import dayjs from 'dayjs';
-import {useCallback, useEffect, useState} from 'react';
+import {useSize} from 'ahooks';
+import {useCallback, useEffect, useRef} from 'react';
 import {DndProvider} from 'react-dnd';
 import {HTML5Backend} from 'react-dnd-html5-backend';
 import {Virtuoso} from 'react-virtuoso';
 import {useImmer} from 'use-immer';
+import 'vis-timeline/styles/vis-timeline-graph2d.css';
 import {FlightItem, FlightObj, MoveParamItem} from '../../types/DragScale';
 import DragItem from './DragItem';
 import DropItem from './DropItem';
+import TimeScale from './TimeScale';
 import {timeConfig} from './config';
 import styles from './index.module.scss';
 function index() {
+  const wrapRef = useRef(null);
+  const wrapSize = useSize(wrapRef);
   const [placeNum, setPlaceNum] = useImmer({
     handle: [],
     unhandle: [],
@@ -57,46 +60,23 @@ function index() {
     setHandleDatas(handleDatas);
     setUnhandleDatas(unhandleDatas);
   }, []);
-  /** 默认生成时间刻度 */
-  interface ScaleItem {
-    [key: number]: string;
-  }
-  const [scales, setScales] = useState<ScaleItem>({});
-  useEffect(() => {
-    let times: ScaleItem = {};
-    for (let i = 0; i < 24; i++) {
-      let key = timeConfig.start + i * 3600;
-      times[key] = dayjs.unix(key).format('HHmm');
-    }
-    setScales(times);
-  }, []);
+
   /** 时间对象 */
   const [timeOpts, setTimeOpts] = useImmer({
-    start: timeConfig.start, // 当天开始时间
+    start: timeConfig.start, // 开始时间
+    end: timeConfig.end, // 结束时间
     size: timeConfig.size, // 1h所占大小
     slideStart: timeConfig.slideStart,
     slideEnd: timeConfig.slideEnd,
-    split: timeConfig.split, // 刻度间隔
     width: timeConfig.size * timeConfig.total, // 刻度及列表的宽度
-    total: timeConfig.total,
-    slideRange: timeConfig.slideEnd - timeConfig.slideStart,
   });
-  useEffect(() => {
+  function scaleChangeFn(scaleWidth: number) {
     setTimeOpts(datas => {
-      let {slideStart, slideEnd} = datas;
+      datas.size = scaleWidth;
+      return datas;
     });
-  }, [timeOpts.slideStart, timeOpts.slideEnd]);
-  /** 鼠标滚动事件 */
-  const wheelFn = e => {
-    let deltaY = e.deltaY;
-    let {size} = timeOpts;
-    if (deltaY > 0 && size > 45) {
-      size -= 5;
-    } else if (deltaY < 0) {
-      size += 5;
-    }
-    setTimeOpts(item => ({...item, size, width: size * timeOpts.total}));
-  };
+  }
+
   /** 拖动完成后调用的方法 */
   const moveCard = useCallback(
     ({data, dragRowKey, hoverRowKey, dragIndex, dataType}: MoveParamItem) => {
@@ -116,10 +96,11 @@ function index() {
     },
     []
   );
+
   return (
     <>
       <DndProvider backend={HTML5Backend}>
-        <div className={styles.wrap}>
+        <div className={styles.wrap} ref={wrapRef}>
           <div
             className={styles.handle_section}
             style={{width: timeOpts.width + 'px'}}
@@ -172,31 +153,14 @@ function index() {
               </div>
             ))}
           </div>
-          <div className={styles.scale_slider}>
-            <Slider range defaultValue={[0, 100]} min={0} max={100} />
-          </div>
-          <div className={styles.scale_section} onWheel={wheelFn}>
-            {Object.keys(scales).map(key => {
-              let lineArr = [];
-              for (let i = 0; i < timeOpts.split; i++) {
-                lineArr.push(
-                  <span className="line" key={`${key}_line_${i}`}></span>
-                );
-              }
-              return (
-                <div
-                  key={`scale-item_${key}`}
-                  className="scale-item"
-                  style={{width: timeOpts.size + 'px'}}
-                >
-                  <span className="text">
-                    {scales[key as unknown as number]}
-                  </span>
-                  {lineArr}
-                </div>
-              );
-            })}
-          </div>
+          <TimeScale
+            start={timeOpts.start}
+            end={timeOpts.end}
+            slideStart={timeOpts.slideStart}
+            slideEnd={timeOpts.slideEnd}
+            wrapWidth={wrapSize?.width || 1920}
+            scaleChange={scaleChangeFn}
+          />
         </div>
       </DndProvider>
     </>
