@@ -1,0 +1,90 @@
+:root.white{
+  // 字段颜色
+  --gantt-font-blue: #429EE5;
+  --gantt-font-yellow: #FFA940;
+  --gantt-font-red: #F72B2B;
+  --gantt-font-green: #73D782;
+  --gantt-font-blue1: #4EB1EB;
+  // 航班状态颜色
+  --gantt-ground-pull-bg: #9047D5;
+  --gantt-flight-gray: #CDDAE6;
+  --gantt-flight-red: #F72B2B;
+  --gantt-flight-blue: #4EB1EB;
+  --gantt-flight-green: #3B7B42;
+  --gantt-flight-green-light: #7DC48E;
+  --gantt-flight-black: #E4E5E5;
+  --gantt-flight-yellow: #F8D047;
+  --gantt-flight-lock-bg: rgba(0,0,0,.5);
+  // 停机位状态色
+  --gantt-parking-maintain-bg: #e4cdcd;
+  --gantt-parking-maintain-border: #d65151;
+  --gantt-parking-maintain-font: #9f1414;
+  --gantt-parking-lock-bg: #949494;
+  --gantt-parking-B-font: #ec5c88;
+  --gantt-parking-C-font: #1d8dbc;
+  --gantt-parking-D-font: #8679d0;
+  --gantt-parking-E-font: #2cb086;
+  --gantt-parking-F-font: #df8a26;
+  --gantt-parking-green-bg: #1EC7C7;
+  --gantt-parking-yellow-bg: #FFA008;
+  --gantt-parking-red-bg: #F70F2C;
+
+  // 下拉菜单
+  --gantt-dropdown-bg: #fff;
+  --gantt-dropdown-font: #151515;
+  --gantt-dropdown-hover-bg: #3587de;
+  --gantt-dropdown-hover-font: #fff;
+  // 主界面
+  --gantt-header-font: #a0a7b4;
+  --gantt-mouse-line-font: #ad620a;
+  --gantt-scale-bg: #fff;
+  --gantt-scale-border: #636370;
+  --gantt-scale-font: #636370;
+  --gantt-fold-bg: #fff;
+  --gantt-fold-border: #565660;
+  --gantt-fold-font: #666;
+  --gantt-fold-hover-font: #fff;
+  --gantt-area-bg: #eeeff5;
+  --gantt-area-scale-line-bg: #ddd;
+  --gantt-parking-row-bg: #f8f9fa;
+  --gantt-parking-row-border: #dadadc;
+  --gantt-parking-row-even-bg: #eeeff5;
+  --gantt-parking-row-flight-border: #f8f9fa;
+  --gantt-parking-arrow-font: #828292;
+  --gantt-parking-left-border: #fff;
+  --gantt-parking-search-font: #f00;
+  --gantt-comment-border: #fff;
+  --gantt-drag-tip-font: #fff;
+  --gantt-parking-on-bg: #fed362;
+  --gantt-parking-on-shadow: rgb(250, 239, 207);
+  --gantt-parking-on-font: #ad620a;
+  --gantt-parking-on-line: #ad620a;
+  --gantt-parking-empty-bg: #fff;
+  --gantt-parking-empty-flight-border: #dadadc;
+  --gantt-flight-border: #dadadc;
+  --gantt-help-bg: #fff;
+  --gantt-search-input-bg: #dadadc;
+  --gantt-flight-item-border: rgba(0, 0, 0, .25);
+  --gantt-flight-item-shadow: rgba(0,0,0,.2);
+  --gantt-cur-time-line: rgba(0,0,0,.7);
+
+  // 航班详情弹层
+  --gantt-detail-aside-bg: #FAFAFA;
+  --gantt-detail-section-border: #222629;
+  --gantt-detail-section-header-font: #B4B4C0;
+  --gantt-detail-section-header-dark-font: #333;
+  --gantt-detail-input-bg: #FFFFFF;
+  --gantt-detail-input-border: #C3C3C3;
+  --gantt-detail-input-disabled-bg: #EEEFF5;
+  --gantt-detail-input-disabled-border: #EEEFF5;
+  --gantt-detail-input-font: #333;
+  --gantt-detail-field-font: #8E8E93;
+  --gantt-detail-line-border: #A3A9B0;
+  --gantt-detail-cont-border: rgb(163, 169, 176,.4);
+  --gantt-detail-font: #22262A;
+  
+  // 航班查询
+  --gantt-query-tit-font: #a0a7b4;
+  
+  --gantt-form-name: #7b828d;
+}

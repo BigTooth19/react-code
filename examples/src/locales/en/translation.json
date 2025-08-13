@@ -1,0 +1,9 @@
+{
+  "common": {},
+  "i18next": {
+    "title": "Home",
+    "welcome": "Welcome to the {{name}}",
+    "welcome1": "Welcome to the <0>{{name}}</0> <1>{{name1}}</1>",
+    "welcome2": "Welcome to the <span>{{name}}</span> <bold>{{name1}}</bold>"
+  }
+}

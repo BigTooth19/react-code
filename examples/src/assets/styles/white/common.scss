@@ -1,0 +1,51 @@
+:root.white{
+  // 整体背景色
+  --main-bg-color: #f8f9fa;
+  --main-second-bg-color: #f8f9fa;
+  --main-primary-color: #429EE5;
+  // 主字体色
+  --main-font-color: #333;
+  --active-font-color: #429EE5;
+  --active-color: #fff;
+  // input
+  --input-bg: #fff;
+  --input-border: #d9d9d9;
+  --input-hover-bg: rgba($color: #fff, $alpha: .08);
+  --input-hover-border: rgba($color: #fff, $alpha: .2);
+  --input-icon-font: #9FB4BF;
+  --input-font-color: #333;
+  // radio
+  --radio-bg: #fff;
+  --radio-border: #d9d9d9;
+  // form
+  --form-label-font-color: rgba(255,255,255,.85);
+  --form-control-font-color: rgba(255,255,255,.65);
+  // 滚动条颜色
+  --scrollbar-color: #9a9898;
+  // loading
+  --loading-bg-color: rgba($color: #000, $alpha: .6);
+  --loading-font-color: #429EE5;
+  // modal
+  --modal-bg-color: #fff;
+  --modal-border-color: #cfd5d9;
+  --modal-header-font: #22262a;
+  --modal-close-bg: #f3f3f3;
+  --modal-close-border: #23282e;
+  --modal-close-font: rgba(0, 0, 0, 0.45);
+  // table
+  --table-bg: #fff;
+  --table-scroll-bg: #fff;
+  --table-border-color: #ddd;
+  --table-header-border: #55545d;
+  --table-header-bg: #eeeef5;
+  --table-row-odd-bg: #eeeef5;
+  --table-empty-bg: #333;
+  --table-font-color: #A6A6A6;
+  // 透明色
+  --rgba-black-1: rgba(0,0,0,.1);
+  --rgba-black-25: rgba(0,0,0,.25);
+  --rgba-black-3: rgba(0,0,0,.3);
+  --rgba-black-4: rgba(0,0,0,.4);
+  --rgba-black-5: rgba(0,0,0,.5);
+  --rgba-black-7: rgba(0,0,0,.7);
+}

@@ -1,0 +1,8 @@
+{
+  "i18next": {
+    "title": "首页",
+    "welcome": "欢迎来到{{name}}",
+    "welcome1": "欢迎来到<0>{{name}}</0> <1>{{name1}}</1>",
+    "welcome2": "欢迎来到<span>{{name}}</span> <bold>{{name1}}</bold>"
+  }
+}

@@ -1,0 +1,81 @@
+:root.black{
+  // 整体背景色
+  --main-bg-color: #000;
+  --main-second-bg-color: #252A2C;
+  --main-primary-color: #0283FF;
+  --main-primary-font: #fff;
+  // 主字体色
+  --main-font-color: #fff;
+  // input
+  --input-bg: #141414;
+  --input-border: #425061;
+  --input-hover-bg: #141414;
+  --input-hover-border: #0283FF;
+  --input-icon-font: #9FB4BF;
+  --input-font-color: #ddd;
+  --input-disabled-bg: #262626;
+  // radio
+  --radio-bg: #141414;
+  --radio-border: #425061;
+  // form
+  --form-label-font-color: #A6A6A6;
+  --form-control-font-color: rgba(255,255,255,.65);
+  // button
+  --button-default-bg: #131516;
+  --button-default-font: #ddd;
+  --button-default-border: rgba(255, 255, 255, 0.2);
+  // 弹层的input样式
+  // 滚动条颜色
+  --scrollbar-bg: #282929;
+  --scrollbar-color: #646464;
+  // loading
+  --loading-bg-color: rgba(0,0,0,.6);
+  --loading-font-color: #0283FF;
+  // modal
+  --modal-bg-color: #252A2C;
+  --modal-header-bg: #344860;
+  --modal-header-font: #ddd;
+  --modal-close-bg: #f3f3f3;
+  --modal-close-border: #23282e;
+  --modal-close-font: #ddd;
+  // confirm-modal
+  --modal-confirm-tit-font: rgba(255, 255, 255, 0.85);
+  --modal-confirm-font: rgba(255, 255, 255, 0.65);
+  // table
+  --table-bg: #141414;
+  --table-scroll-bg: #141414;
+  --table-border-color: #434343;
+  --table-header-border: #434343;
+  --table-header-bg: #1D1D1D;
+  --table-row-odd-bg: #141414;
+  --table-empty-bg: #141414;
+  --table-font-color: #A6A6A6;
+  --table-header-font-color: rgba(255, 255, 255, .85);
+  --table-hover-bg: #011433;
+  --table-hover-border: #0466FF;
+  // modal-table
+  --modal-table-bg: #000000;
+  --modal-table-scroll-bg: #141414;
+  --modal-table-border-color: #252A2C;
+  --modal-table-header-border: #434343;
+  --modal-table-header-bg: #000;
+  --modal-table-row-odd-bg: #000;
+  --modal-table-empty-bg: #000;
+  --modal-table-font-color: #ddd;
+  --modal-table-header-font-color: rgba(255, 255, 255, .85);
+  --modal-table-hover-bg: rgba(4, 102, 255, 0.2);
+  --modal-table-hover-border: #0466FF;
+  // pagination
+  --page-bg: #141414;
+  --page-border: rgba(255, 255, 255, 0.2);
+  --page-font-color: rgba(255, 255, 255, 0.65);
+  
+  // 透明色
+  --rgba-black-1: rgba(0,0,0,.1);
+  --rgba-black-25: rgba(0,0,0,.25);
+  --rgba-black-3: rgba(0,0,0,.3);
+  --rgba-black-4: rgba(0,0,0,.4);
+  --rgba-black-5: rgba(0,0,0,.5);
+  --rgba-black-7: rgba(0,0,0,.7);
+  --rgba-black-9: rgba(0,0,0,.9);
+}
